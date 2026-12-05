@@ -66,68 +66,135 @@ export default function ClientMyOrders({ user }) {
 
     // Mock data for demonstration
     setTimeout(() => {
+      // const mockOrders = [
+      //   {
+      //     _id: "1",
+      //     orderNumber: "ORD1704123456789",
+      //     status: "delivered",
+      //     placedAt: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString(),
+      //     deliveredAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+      //     items: [
+      //       { name: "Wireless Headphones", quantity: 1, price: 2999, image: "" },
+      //       { name: "Phone Case", quantity: 2, price: 499, image: "" },
+      //     ],
+      //     deliveryAddress: {
+      //       name: "John Doe",
+      //       line1: "123 Main Street",
+      //       city: "Mumbai",
+      //       state: "Maharashtra",
+      //       pincode: "400001",
+      //     },
+      //     paymentMethod: "card",
+      //     amount: { total: 3997 },
+      //   },
+      //   {
+      //     _id: "2",
+      //     orderNumber: "ORD1704123456790",
+      //     status: "shipped",
+      //     placedAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
+      //     estimatedDelivery: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString(),
+      //     items: [
+      //       { name: "Smart Watch", quantity: 1, price: 8999, image: "" },
+      //     ],
+      //     deliveryAddress: {
+      //       name: "John Doe",
+      //       line1: "123 Main Street",
+      //       city: "Mumbai",
+      //       state: "Maharashtra",
+      //       pincode: "400001",
+      //     },
+      //     paymentMethod: "upi",
+      //     trackingNumber: "TRK987654321",
+      //     amount: { total: 8999 },
+      //   },
+      //   {
+      //     _id: "3",
+      //     orderNumber: "ORD1704123456791",
+      //     status: "confirmed",
+      //     placedAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
+      //     estimatedDelivery: new Date(Date.now() + 4 * 24 * 60 * 60 * 1000).toISOString(),
+      //     items: [
+      //       { name: "Laptop Bag", quantity: 1, price: 1499, image: "" },
+      //       { name: "Mouse Pad", quantity: 1, price: 299, image: "" },
+      //     ],
+      //     deliveryAddress: {
+      //       name: "John Doe",
+      //       line1: "456 Park Avenue",
+      //       city: "Delhi",
+      //       state: "Delhi",
+      //       pincode: "110001",
+      //     },
+      //     paymentMethod: "cod",
+      //     amount: { total: 1798 },
+      //   },
+      // ];
+
       const mockOrders = [
-        {
-          _id: "1",
-          orderNumber: "ORD1704123456789",
-          status: "delivered",
-          placedAt: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString(),
-          deliveredAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
-          items: [
-            { name: "Wireless Headphones", quantity: 1, price: 2999, image: "" },
-            { name: "Phone Case", quantity: 2, price: 499, image: "" },
-          ],
-          deliveryAddress: {
-            name: "John Doe",
-            line1: "123 Main Street",
-            city: "Mumbai",
-            state: "Maharashtra",
-            pincode: "400001",
-          },
-          paymentMethod: "card",
-          amount: { total: 3997 },
-        },
-        {
-          _id: "2",
-          orderNumber: "ORD1704123456790",
-          status: "shipped",
-          placedAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
-          estimatedDelivery: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString(),
-          items: [
-            { name: "Smart Watch", quantity: 1, price: 8999, image: "" },
-          ],
-          deliveryAddress: {
-            name: "John Doe",
-            line1: "123 Main Street",
-            city: "Mumbai",
-            state: "Maharashtra",
-            pincode: "400001",
-          },
-          paymentMethod: "upi",
-          trackingNumber: "TRK987654321",
-          amount: { total: 8999 },
-        },
-        {
-          _id: "3",
-          orderNumber: "ORD1704123456791",
-          status: "confirmed",
-          placedAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
-          estimatedDelivery: new Date(Date.now() + 4 * 24 * 60 * 60 * 1000).toISOString(),
-          items: [
-            { name: "Laptop Bag", quantity: 1, price: 1499, image: "" },
-            { name: "Mouse Pad", quantity: 1, price: 299, image: "" },
-          ],
-          deliveryAddress: {
-            name: "John Doe",
-            line1: "456 Park Avenue",
-            city: "Delhi",
-            state: "Delhi",
-            pincode: "110001",
-          },
-          paymentMethod: "cod",
-          amount: { total: 1798 },
-        },
-      ];
+  {
+    _id: "1",
+    orderNumber: "ORD1704123456789",
+    status: "delivered",
+    placedAt: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString(),
+    deliveredAt: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000 + 45 * 60 * 1000).toISOString(),
+    items: [
+      { name: "Dum Biryani", quantity: 1, price: 299, image: "" },
+      { name: "Paneer Butter Masala", quantity: 2, price: 249, image: "" },
+      { name: "Butter Naan", quantity: 4, price: 45, image: "" },
+    ],
+    deliveryAddress: {
+      name: "John Doe",
+      line1: "123 Main Street",
+      city: "Mumbai",
+      state: "Maharashtra",
+      pincode: "400001",
+    },
+    paymentMethod: "card",
+    amount: { total: 977 },
+  },
+  {
+    _id: "2",
+    orderNumber: "ORD1704123456790",
+    status: "shipped", // out for delivery
+    placedAt: new Date(Date.now() - 30 * 60 * 1000).toISOString(),
+    estimatedDelivery: new Date(Date.now() + 20 * 60 * 1000).toISOString(),
+    items: [
+      { name: "Margherita Pizza (Medium)", quantity: 1, price: 349, image: "" },
+      { name: "Garlic Bread", quantity: 1, price: 129, image: "" },
+      { name: "Cold Coffee", quantity: 2, price: 119, image: "" },
+    ],
+    deliveryAddress: {
+      name: "John Doe",
+      line1: "123 Main Street",
+      city: "Mumbai",
+      state: "Maharashtra",
+      pincode: "400001",
+    },
+    paymentMethod: "upi",
+    trackingNumber: "TRK987654321",
+    amount: { total: 716 },
+  },
+  {
+    _id: "3",
+    orderNumber: "ORD1704123456791",
+    status: "confirmed",
+    placedAt: new Date(Date.now() - 5 * 60 * 1000).toISOString(),
+    estimatedDelivery: new Date(Date.now() + 40 * 60 * 1000).toISOString(),
+    items: [
+      { name: "Veg Hakka Noodles", quantity: 1, price: 189, image: "" },
+      { name: "Veg Manchurian", quantity: 1, price: 169, image: "" },
+      { name: "Gulab Jamun (2 pcs)", quantity: 1, price: 79, image: "" },
+    ],
+    deliveryAddress: {
+      name: "John Doe",
+      line1: "456 Park Avenue",
+      city: "Delhi",
+      state: "Delhi",
+      pincode: "110001",
+    },
+    paymentMethod: "cod",
+    amount: { total: 437 },
+  },
+];
 
       setOrders(mockOrders);
       setTotalPages(1);
